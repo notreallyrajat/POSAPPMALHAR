@@ -25,6 +25,12 @@ app.use("/api/reports", reportRoutes);
 
 
 
+app.get("/", (req, res) => {
+    res.json({
+        "message": "The server is running fine"
+    });
+});
+
 app.get("/test",(req,res)=>{
     res.json({
         "message": "The server is running fine"
@@ -32,8 +38,8 @@ app.get("/test",(req,res)=>{
 })
 
 // Start server
-const PORT = 8000;
+const PORT = process.env.PORT || 8000;
 
 app.listen(PORT, () => {
-    console.log(`Server running on port http://localhost:${PORT}`);
+    console.log(`Server running on port ${PORT}`);
 });
